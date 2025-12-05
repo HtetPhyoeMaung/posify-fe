@@ -1,5 +1,4 @@
 import { Card } from "@/components/ui/card";
-import { Link } from "react-router-dom";
 import { cn } from "@/lib/utils";
 
 type TableStatus = "free" | "occupied" | "paid";
@@ -38,32 +37,45 @@ const TableCard = ({ id, number, status }: TableCardProps) => {
   const config = statusConfig[status];
 
   return (
-    <Link to={status === "free" ? `/order/${id}` : "#"}>
-      <Card
-        className={cn(
-          "p-6 hover:shadow-lg transition-all cursor-pointer border-2",
-          config.border,
-          config.bgLight
-        )}
-      >
-        <div className="flex flex-col items-center gap-3">
-          <div className="text-center">
-            <h3 className="text-2xl font-bold text-card-foreground">
-              Table {number}
-            </h3>
-          </div>
-          <div
-            className={cn(
-              "w-3 h-3 rounded-full",
-              config.color
-            )}
-          />
-          <span className={cn("text-sm font-semibold", config.textColor)}>
-            {config.label}
-          </span>
+    <Card
+      className={cn(
+        "p-6 hover:shadow-2xl transition-all cursor-pointer backdrop-blur-xl bg-white/10 dark:bg-black/20 border border-white/20 dark:border-white/10 rounded-2xl overflow-hidden relative",
+        "hover:bg-white/20 hover:scale-105"
+      )}
+    >
+      {/* Glass inner glow */}
+      <div className="absolute inset-0 bg-gradient-to-br from-white/10 via-transparent to-transparent pointer-events-none" />
+      
+      {/* Border glow based on status */}
+      <div className={cn(
+        "absolute inset-0 rounded-2xl opacity-30 blur-xl -z-10",
+        status === "free" && "bg-green-500/20",
+        status === "occupied" && "bg-red-500/20",
+        status === "paid" && "bg-blue-500/20"
+      )} />
+      
+      <div className="flex flex-col items-center gap-3 relative z-10">
+        <div className="text-center">
+          <h3 className="text-2xl font-bold text-white drop-shadow-lg">
+            Table {number}
+          </h3>
         </div>
-      </Card>
-    </Link>
+        <div
+          className={cn(
+            "w-4 h-4 rounded-full shadow-lg",
+            config.color
+          )}
+        />
+        <span className={cn(
+          "text-sm font-semibold drop-shadow",
+          status === "free" && "text-green-300",
+          status === "occupied" && "text-red-300",
+          status === "paid" && "text-blue-300"
+        )}>
+          {config.label}
+        </span>
+      </div>
+    </Card>
   );
 };
 
